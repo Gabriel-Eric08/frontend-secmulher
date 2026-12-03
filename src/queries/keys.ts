@@ -110,4 +110,10 @@ export const qk = {
     timeline: (id: UUID) => ['tasks', 'detail', id, 'timeline'] as const,
     pendencies: (id: UUID) => ['tasks', 'detail', id, 'pendencies'] as const,
   },
+
+  hr: {
+    all: ['hr'] as const,
+    interns: ['hr', 'interns'] as const,
+    intern: (id: UUID) => ['hr', 'interns', id] as const,
+  },
 }

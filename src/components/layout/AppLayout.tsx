@@ -29,6 +29,8 @@ import {
   Target,
   ListChecks,
   KanbanSquare,
+  BriefcaseBusiness,
+  GraduationCap,
 } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import { useCategories } from '@/queries/admin'
@@ -172,7 +174,7 @@ function NavGroup({
 }
 
 export function AppLayout() {
-  const { user, isAdmin, mulheresAccess, financeAccess, fleetAccess, amendmentsAccess, tasksAccess, logout } = useAuth()
+  const { user, isAdmin, mulheresAccess, financeAccess, fleetAccess, amendmentsAccess, tasksAccess, hrAccess, logout } = useAuth()
   const isDriver = useIsDriver()
   const categories = useCategories()
   const [open, setOpen] = useState(false)
@@ -223,6 +225,8 @@ export function AppLayout() {
       ]
     : []
 
+  const rh: NavItem[] = hrAccess.canRead ? [{ to: '/rh/estagiarios', label: 'Estagiários', icon: GraduationCap }] : []
+
   const admin: NavItem[] = isAdmin
     ? [
         { to: '/admin/funcionarias', label: 'Funcionárias', icon: Users },
@@ -243,6 +247,7 @@ export function AppLayout() {
           <NavGroup title="Frotas" icon={CarFront} items={frotas} onNavigate={close} />
           <NavGroup title="Emendas" icon={Landmark} items={emendas} onNavigate={close} />
           <NavGroup title="Metas e tarefas" icon={Target} items={metas} onNavigate={close} />
+          <NavGroup title="Recursos humanos" icon={BriefcaseBusiness} items={rh} onNavigate={close} />
           <NavGroup title="Administração" icon={SlidersHorizontal} items={admin} onNavigate={close} />
         </div>
       </div>

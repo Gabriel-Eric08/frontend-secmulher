@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { ApiError, type Category, type CategoryRequest } from '@/api'
-import { AMENDMENTS_TABLE, FINANCE_TABLE, FLEET_TABLE, MULHERES_TABLE } from '@/auth/access'
+import { AMENDMENTS_TABLE, FINANCE_TABLE, FLEET_TABLE, HR_TABLE, MULHERES_TABLE } from '@/auth/access'
 import { useSaveCategory } from '@/queries/admin'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
@@ -40,6 +40,13 @@ export const AMENDMENTS_CATEGORY_PRESET: CategoryRequest = {
   name: 'Emendas',
   entityType: 'native',
   tableReference: AMENDMENTS_TABLE,
+  isActive: true,
+}
+
+export const HR_CATEGORY_PRESET: CategoryRequest = {
+  name: 'Recursos Humanos',
+  entityType: 'native',
+  tableReference: HR_TABLE,
   isActive: true,
 }
 
@@ -139,7 +146,7 @@ export function CategoryFormModal({
             htmlFor="c-ref"
             required
             error={errors.tableReference}
-            hint={form.entityType === 'native' ? `Mulheres: "${MULHERES_TABLE}" · Financeiro: "${FINANCE_TABLE}" · Frotas: "${FLEET_TABLE}" · Emendas: "${AMENDMENTS_TABLE}"` : 'Identificador interno.'}
+            hint={form.entityType === 'native' ? `Mulheres: "${MULHERES_TABLE}" · Financeiro: "${FINANCE_TABLE}" · Frotas: "${FLEET_TABLE}" · Emendas: "${AMENDMENTS_TABLE}" · RH: "${HR_TABLE}"` : 'Identificador interno.'}
           >
             <Input
               id="c-ref"

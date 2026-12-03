@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { RequireAdmin, RequireAuth } from '@/auth/guards'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { LoginPage } from '@/pages/LoginPage'
@@ -42,6 +42,8 @@ import { MetaDetailPage } from '@/pages/metas/MetaDetailPage'
 import { TarefasPage } from '@/pages/metas/TarefasPage'
 import { TarefaDetailPage } from '@/pages/metas/TarefaDetailPage'
 import { QuadroPage } from '@/pages/metas/QuadroPage'
+import { EstagiariosPage } from '@/pages/rh/EstagiariosPage'
+import { EstagiarioDetailPage } from '@/pages/rh/EstagiarioDetailPage'
 
 const router = createBrowserRouter([
   { path: '/login', element: <LoginPage />, errorElement: <RouteErrorPage fullScreen /> },
@@ -95,6 +97,10 @@ const router = createBrowserRouter([
           { path: 'metas/tarefas', element: <TarefasPage /> },
           { path: 'metas/tarefas/:id', element: <TarefaDetailPage /> },
           { path: 'metas/:id', element: <MetaDetailPage /> },
+
+          { path: 'rh', element: <Navigate to="/rh/estagiarios" replace /> },
+          { path: 'rh/estagiarios', element: <EstagiariosPage /> },
+          { path: 'rh/estagiarios/:id', element: <EstagiarioDetailPage /> },
 
           {
             path: 'admin',
