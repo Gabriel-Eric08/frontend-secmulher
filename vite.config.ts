@@ -19,6 +19,11 @@ export default defineConfig({
         target: process.env.API_PROXY_TARGET ?? 'http://localhost:8080',
         changeOrigin: true,
         rewrite: (p) => p.replace(/^\/api/, ''),
+        // Sem o Origin do navegador, o backend não trata a chamada como CORS. Assim o login
+        // não quebra quando o IP da máquina muda e não está em CORS_ALLOWED_ORIGINS.
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq) => proxyReq.removeHeader('origin'))
+        },
       },
     },
   },
