@@ -19,6 +19,9 @@ export const AMENDMENTS_TABLE = 'amendments'
 /** Tabela nativa do módulo de tarefas (metas, tarefas e subtarefas). */
 export const TASKS_TABLE = 'tasks'
 
+/** Tabela nativa do módulo de recursos humanos (estagiários e vigência dos contratos). */
+export const HR_TABLE = 'hr_interns'
+
 /**
  * Acesso efetivo do usuário a uma categoria. É só para a interface (esconder botões,
  * desabilitar campos): a autorização de verdade é sempre do backend.
